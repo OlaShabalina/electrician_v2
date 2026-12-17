@@ -1,0 +1,29 @@
+@import '@fontsource-variable/inter';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-padding-top: 110px; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+  body { font-family: theme('fontFamily.sans'); font-size: 18px; line-height: 1.65; color: #222222; overflow-x: clip; }
+  h1, h2, h3, h4 { font-family: theme('fontFamily.display'); color: #16324F; text-wrap: balance; }
+  a { text-underline-offset: 4px; }
+  ::selection { background: #F2C94C; color: #16324F; }
+  :focus-visible { outline: 3px solid #16324F; outline-offset: 3px; border-radius: 4px; }
+  input, select, textarea { font-size: 18px; }
+}
+
+@layer components {
+  .prose-site p { @apply mb-5 text-lg leading-[1.7] text-charcoal; }
+  .prose-site h2 { @apply mb-4 mt-12 text-3xl font-bold text-ink; }
+  .prose-site h3 { @apply mb-3 mt-8 text-2xl font-bold text-ink; }
+  .prose-site ul { @apply mb-6 list-disc space-y-2 pl-6 text-lg text-charcoal; }
+  .field { @apply block min-h-[56px] w-full rounded-lg border-2 border-steel-400 bg-white px-4 py-3 text-lg text-charcoal placeholder:text-steel-500 focus:border-ink focus:outline-none focus:ring-4 focus:ring-volt/50; }
+  .field-error { @apply border-red-700 focus:border-red-700 focus:ring-red-200; }
+}
+
+/* Motion is deliberately minimal: no scroll reveals, zooms or entrance animations. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
